@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+
+
+
+<!-- MARQUEE -->
+<div class="marquee-box">
+    <marquee scrollamount="5">
+        ⚠️ Aadhaar Linked account ≠ DBT Enabled account.
+        Scholarships are credited ONLY to DBT Enabled Aadhaar Seeded Bank Accounts.
+    </marquee>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-text">
+        <h1>Scholarship Delay?</h1>
+        <h2>Know the Real Reason</h2>
+        <p>
+            Many students lose scholarships due to lack of awareness about
+            Aadhaar Linked and DBT Enabled Bank Accounts.
+        </p>
+    </div>
+
+    <img src="{{ url_for('static', filename='images/hero.png') }}" alt="DBT Awareness">
+</section>
+
+<!-- CARDS -->
+<section class="cards">
+    <div class="card">
+        <i class="fas fa-user-graduate card-icon"></i>
+        <h3>For Students</h3>
+        <p>Learn Aadhaar seeding and DBT activation to avoid delays.</p>
+    </div>
+
+    <div class="card">
+        <i class="fas fa-university card-icon"></i>
+        <h3>Bank Process</h3>
+        <p>Ensure your account is DBT enabled and Aadhaar seeded.</p>
+    </div>
+
+    <div class="card">
+        <i class="fas fa-landmark card-icon"></i>
+        <h3>Govt Schemes</h3>
+        <p>Direct and transparent scholarship transfer system.</p>
+    </div>
+</section>
+
+
+
+{% endblock %}

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DBT Scholarship System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+    <div class="logo">DBT Awareness</div>
+    <ul>
+        <li><a href="/">Home</a></li>
+
+        {% if session.get('student_id') %}
+            <li><a href="/dashboard">Dashboard</a></li>
+            <li><a href="/logout">Logout</a></li>
+
+        {% elif session.get('admin') %}
+            <li><a href="/admin">Admin Panel</a></li>
+            <li><a href="/logout">Logout</a></li>
+
+        {% else %}
+            <li><a href="/login">Student Login</a></li>
+            <li><a href="/admin_login">Admin Login</a></li>
+            <li><a href="/register">Register</a></li>
+        {% endif %}
+
+        <li><a href="/awareness">Awareness</a></li>
+        <li><a href="/predict">Prediction</a></li>
+        <li><a href="/chatbot">Chatbot</a></li>
+    </ul>
+    
+</nav>
+    <!-- PAGE CONTENT -->
+    {% block content %}{% endblock %}
+
+</body>
+</html>

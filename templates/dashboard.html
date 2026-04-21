@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="dashboard">
+    <h2>Student Dashboard</h2>
+    <p class="welcome">Welcome, <b>{{ student_name }}</b> 👋</p>
+    <p class="dash-sub">Check your DBT & Scholarship Status</p>
+
+    <div class="dash-cards">
+
+    <!-- CARD 1 -->
+    <div class="card">
+        <h3>DBT Status</h3>
+
+        {% if dbt_status == "Enabled" %}
+            <h4 style="color:green;">DBT Enabled ✅</h4>
+            <p>Your bank account is ready for DBT.</p>
+
+        {% elif dbt_status == "Pending" %}
+            <h4 style="color:orange;">DBT Verification Pending ⏳</h4>
+            <p>Your DBT details are under verification.</p>
+
+        {% else %}
+            <h4 style="color:red;">DBT Not Enabled ❌</h4>
+            <p>Please visit your bank to enable DBT.</p>
+        {% endif %}
+
+    </div>
+
+    <!-- CARD 2 -->
+    <div class="card">
+        <h3>Scholarship Eligibility</h3>
+
+        {% if dbt_status == "Enabled" %}
+            <h4 style="color:green;">Eligible ✅</h4>
+            <p>You will receive scholarship without delay.</p>
+
+        {% elif dbt_status == "Pending" %}
+            <h4 style="color:orange;">Under Review ⏳</h4>
+            <p>Your DBT verification is in process.</p>
+
+        {% else %}
+            <h4 style="color:red;">Not Eligible ❌</h4>
+            <p>DBT must be enabled to receive scholarship.</p>
+        {% endif %}
+
+    </div>
+
+    <!-- CARD 3 -->
+    <div class="card">
+        <h3>Application Status & Next Step</h3>
+
+        {% if dbt_status == "Enabled" %}
+            <h4 style="color:green;">Application Approved ✅</h4>
+            <p>Your scholarship will be credited directly to your bank account.</p>
+
+        {% elif dbt_status == "Pending" %}
+            <h4 style="color:orange;">Verification in Progress ⏳</h4>
+            <p>Please wait while your bank verifies your DBT details.</p>
+
+        {% else %}
+            <h4 style="color:red;">Action Required ❗</h4>
+            <p>Visit your bank and enable DBT.</p>
+        {% endif %}
+
+    </div>
+
+    </div>
+</section>
+
+{% endblock %}

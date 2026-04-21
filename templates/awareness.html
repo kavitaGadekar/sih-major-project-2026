@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="awareness-section">
+
+    <h1 class="awareness-title">DBT Awareness</h1>
+    <p class="awareness-sub">
+        Many students think Aadhaar linked bank account means DBT enabled account.
+        But this is not always true.
+    </p>
+
+    <div class="awareness-container">
+
+        <!-- CARD 1 -->
+        <div class="awareness-card">
+            <h2>Aadhaar Linked Account</h2>
+            <p>
+                Your Aadhaar number is connected to your bank account.
+                But this does NOT guarantee DBT benefits.
+            </p>
+        </div>
+
+        <!-- CARD 2 -->
+        <div class="awareness-card">
+            <h2>DBT Enabled Account</h2>
+            <p>
+                Your bank account is activated for Direct Benefit Transfer.
+                Government scholarships are credited only to DBT enabled accounts.
+            </p>
+        </div>
+
+    </div>
+
+    <!-- BUTTONS -->
+    <div class="awareness-buttons">
+
+        <a href="/difference" class="btn">See Difference</a>
+
+        <a href="/dashboard" class="btn">Check DBT Status</a>
+
+    </div>
+
+</section>
+
+
+
+
+<h2 style="text-align:center;">DBT Awareness Videos</h2>
+
+<div style="text-align:center; margin-top:20px;">
+
+<a href="https://www.youtube.com/results?search_query=DBT+Direct+Benefit+Transfer+India"
+target="_blank"
+style="background:#0d6efd;color:white;padding:12px 25px;border-radius:6px;text-decoration:none;font-size:16px;">
+Watch DBT Awareness Videos
+</a>
+<p style="text-align:center;color:gray;">
+Click the button to watch educational videos about DBT and scholarship benefits.
+</p>
+
+</div>
+<h2 style="text-align:center; margin-top:40px;">How to Enable DBT</h2>
+
+<div style="display:flex; justify-content:center; gap:20px; margin-top:20px; flex-wrap:wrap;">
+
+<div style="background:#f4f4f4; padding:20px; width:220px; text-align:center; border-radius:10px; box-shadow:0 3px 8px rgba(0,0,0,0.1);">
+<h3>1️⃣ Link Aadhaar</h3>
+<p>Link your Aadhaar number with your bank account.</p>
+</div>
+
+<div style="background:#f4f4f4; padding:20px; width:220px; text-align:center; border-radius:10px; box-shadow:0 3px 8px rgba(0,0,0,0.1);">
+<h3>2️⃣ Visit Bank</h3>
+<p>Visit your bank branch and request DBT activation.</p>
+</div>
+
+<div style="background:#f4f4f4; padding:20px; width:220px; text-align:center; border-radius:10px; box-shadow:0 3px 8px rgba(0,0,0,0.1);">
+<h3>3️⃣ Enable DBT</h3>
+<p>Bank will enable DBT in your Aadhaar linked account.</p>
+</div>
+
+</div>
+<!-- CHATBOT BUTTON -->
+<button onclick="openChat()" style="position:fixed;bottom:20px;right:20px;">
+💬 Chat Help
+</button>
+
+<!-- CHATBOX -->
+<div id="chatbox" style="display:none; position:fixed; bottom:80px; right:20px; background:white; padding:15px; border-radius:10px; box-shadow:0 0 10px gray; width:250px;">
+
+<h4>Ask Me</h4>
+
+<input type="text" id="userInput" placeholder="Ask something..." style="width:100%; padding:5px;">
+
+<button onclick="sendMsg()" style="margin-top:10px;">Send</button>
+
+<p id="botReply" style="margin-top:10px; color:green;"></p>
+
+</div>
+<script>
+function openChat(){
+    let box = document.getElementById("chatbox");
+    box.style.display = (box.style.display === "none") ? "block" : "none";
+}
+
+function sendMsg(){
+    let msg = document.getElementById("userInput").value.toLowerCase();
+    let reply = "";
+
+    if(msg.includes("dbt")){
+        reply = "DBT means Direct Benefit Transfer.";
+    }
+    else if(msg.includes("aadhaar")){
+        reply = "Aadhaar must be linked with bank account.";
+    }
+    else if(msg.includes("scholarship")){
+        reply = "Scholarship comes only if DBT is enabled.";
+    }
+    else if(msg.includes("enable")){
+        reply = "Visit bank and request DBT activation.";
+    }
+    else{
+        reply = "Please ask about DBT, Aadhaar or scholarship.";
+    }
+
+    document.getElementById("botReply").innerText = reply;
+}
+</script>
+{% endblock %}

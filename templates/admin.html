@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="admin-panel">
+
+    <div class="admin-header">
+        <h2>Admin Dashboard</h2>
+        <p class="admin-subtitle">Manage Student DBT Verification</p>
+    </div>
+    
+    <div class="dashboard-top">
+
+    <div class="admin-stats">
+        <div class="stat-box">
+            <h2>{{ total }}</h2>
+            <p>Total Students</p>
+        </div>
+
+        <div class="stat-box">
+            <h2>{{ enabled }}</h2>
+            <p>DBT Enabled</p>
+        </div>
+
+        <div class="stat-box">
+            <h2>{{ pending }}</h2>
+            <p>Pending</p>
+        </div>
+
+        <div class="stat-box">
+            <h2>{{ not_enabled }}</h2>
+            <p>Not Enabled</p>
+        </div>
+    </div>
+
+    
+
+</div>
+<input type="text" id="searchInput" placeholder="Search student name..." onkeyup="searchStudent()">
+    <div class="table-container">
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+
+            {% for student in students %}
+            <tr>
+                <td>{{ student[0] }}</td>
+                <td>{{ student[1] }}</td>
+
+                <td>
+                    {% if student[2] == "Enabled" %}
+                        <span class="status-badge enabled">Enabled</span>
+                    {% elif student[2] == "Pending" %}
+                        <span class="status-badge pending">Pending</span>
+                    {% else %}
+                        <span class="status-badge disabled">Not Enabled</span>
+                    {% endif %}
+                </td>
+
+                <td>
+                    <a href="/update_status/{{ student[0] }}/Enabled" class="btn approve">Approve</a>
+                    <a href="/update_status/{{ student[0] }}/NotEnabled" class="btn reject">Reject</a>
+                </td>
+            </tr>
+            {% endfor %}
+
+        </table>
+        <script>
+function searchStudent() {
+let input = document.getElementById("searchInput");
+let filter = input.value.toLowerCase();
+let table = document.querySelector("table");
+let tr = table.getElementsByTagName("tr");
+
+for (let i = 1; i < tr.length; i++) {
+let td = tr[i].getElementsByTagName("td")[1];
+if (td) {
+let textValue = td.textContent || td.innerText;
+tr[i].style.display = textValue.toLowerCase().includes(filter) ? "" : "none";
+}
+}
+}
+</script>
+    </div>
+
+</section>
+
+{% endblock %}

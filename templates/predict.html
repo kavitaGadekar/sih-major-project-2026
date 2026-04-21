@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="login-section">
+
+<div class="login-card">
+
+<h2>Scholarship Prediction</h2>
+<p class="login-sub">Check your eligibility using AI</p>
+
+<form method="POST">
+
+<input type="number" name="income" placeholder="Enter Income" required>
+<input type="number" name="marks" placeholder="Enter Marks" required>
+<input type="number" name="attendance" placeholder="Enter Attendance" required>
+
+<button type="submit" class="login-btn">Check</button>
+
+</form>
+
+{% if result %}
+<h3 style="margin-top:15px; text-align:center;">
+Result: {{ result }}
+</h3>
+{% endif %}
+
+</div>
+
+</section>
+
+{% endblock %}

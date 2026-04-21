@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section style="text-align:center; padding:40px;">
+
+<h2>AI Chatbot Assistant</h2>
+<p>Ask your questions about DBT and Scholarship</p>
+
+<div style="max-width:400px; margin:auto; background:white; padding:20px; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+
+<input type="text" id="userInput" placeholder="Type your question..."
+style="width:100%; padding:10px; margin-bottom:10px; border-radius:6px; border:1px solid #ccc;">
+
+<button onclick="sendMsg()" class="btn">Send</button>
+
+<p id="botReply" style="margin-top:15px; color:green;"></p>
+
+</div>
+
+</section>
+
+<script>
+function sendMsg(){
+    let msg = document.getElementById("userInput").value.toLowerCase().trim();
+    let reply = "";
+
+    if(msg.includes("what is dbt") || msg === "dbt"){
+        reply = "DBT means Direct Benefit Transfer. Government sends money directly to bank.";
+    }
+    else if(msg.includes("aadhaar link") || msg.includes("link aadhaar")){
+        reply = "Aadhaar linking means connecting Aadhaar with bank account.";
+    }
+    else if(msg.includes("difference")){
+        reply = "Aadhaar linking is just connection, but DBT enabled means account is activated to receive money.";
+    }
+    else if(msg.includes("scholarship")){
+        reply = "Scholarship is credited only if DBT is enabled.";
+    }
+    else if(msg.includes("enable dbt") || msg.includes("how to enable")){
+        reply = "Visit your bank and request DBT activation with Aadhaar.";
+    }
+    else if(msg.includes("why not coming") || msg.includes("not received")){
+        reply = "Scholarship may not come if DBT is not enabled or Aadhaar is not linked properly.";
+    }
+    else if(msg.includes("hello") || msg.includes("hi")){
+        reply = "Hello! Ask me about DBT or scholarship 😊";
+    }
+    else{
+        reply = "Sorry, I didn't understand. Please ask about DBT, Aadhaar or scholarship.";
+    }
+
+    document.getElementById("botReply").innerText = reply;
+}
+</script>
+
+{% endblock %}

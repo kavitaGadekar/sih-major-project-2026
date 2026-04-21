@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="register-section">
+    <div class="register-card">
+        <h2>Student Registration</h2>
+        <p class="subtitle">Enter correct details for DBT eligibility</p>
+
+        <!-- 🔴 Error Message Display -->
+        {% if error %}
+        <p style="color:red; text-align:center; margin-bottom:15px;">
+            {{ error }}
+        </p>
+        {% endif %}
+
+        <form method="POST">
+
+            <div class="form-group">
+                <label>Full Name (First + Middle + Last)</label>
+                <input type="text" name="name" required 
+                placeholder="Example: Kajal Baburao Gdekar">
+            </div>
+
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" name="email" required 
+                placeholder="example@gmail.com">
+            </div>
+
+            <div class="form-group">
+                <label>Mobile Number</label>
+                <input type="text" name="mobile" required 
+                maxlength="10" pattern="\d{10}" 
+                placeholder="10 digit mobile number">
+            </div>
+
+            <div class="form-group">
+                <label>Aadhaar Number</label>
+                <input type="text" name="aadhaar" required 
+                maxlength="12" pattern="\d{12}" 
+                placeholder="12 digit Aadhaar number">
+            </div>
+
+            <div class="form-group">
+                <label>Bank Name</label>
+                <input type="text" name="bank_name" required 
+                placeholder="Enter your bank name">
+            </div>
+
+            <div class="form-group">
+                <label>Account Number</label>
+                <input type="text" name="account_no" required 
+                pattern="\d{10,16}" 
+                placeholder="10 to 16 digit account number">
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password" required 
+                minlength="6"
+                placeholder="Minimum 6 characters">
+            </div>
+
+            <button type="submit" class="register-btn">Register</button>
+        </form>
+
+        <p style="text-align:center; margin-top:15px;">
+            Already Registered? <a href="/login">Login Here</a>
+        </p>
+
+    </div>
+</section>
+
+{% endblock %}
